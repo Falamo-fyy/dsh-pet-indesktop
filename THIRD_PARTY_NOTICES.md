@@ -49,11 +49,19 @@ SOFTWARE.
 
 ## 2. Character Animation Assets（深深 / 小鲸鱼 webm 素材）
 
-- **Files**: `assets/characters/**`（640×360 / 24fps / VP9-alpha 透明 webm）
+- **Files**: `assets/characters/shenshen/**`（640×360 / 24fps / VP9-alpha 透明 webm）
 - **Origin / Source Repository**: [PC2005-cloud/dsh-pet](https://github.com/PC2005-cloud/dsh-pet)（动作素材做法与素材来源；本项目经整理搬运）
 - **Notes**: 角色 OC「溟月」出自画师上善无形，素材由社区成员整理制作。
   此类同人素材按 CC BY-NC-SA 类条款发布，**仅限个人非商业使用**，
   使用须保留署名与来源，不得用于任何商业/盈利场景。
+
+### 2.1 原创角色素材 `sdn`（Falamo-fyy 自制，非第三方素材）
+
+- **Files**: `assets/characters/sdn/**`（640×360 / 24fps / VP9-alpha 透明 webm，共 7 段）
+- **Origin / Author**: [Falamo-fyy](https://github.com/Falamo-fyy) 自制原创素材，经
+  [Falamo-fyy/dsh-pet-indesktop](https://github.com/Falamo-fyy/dsh-pet-indesktop) 入库。
+- **License**: MIT License（与仓库根目录 [`LICENSE`](LICENSE) 同一许可），随本仓库分发；
+  不属于第 2 节所述第三方同人素材，不受其「仅限个人非商业使用」限制。
 
 ---
 

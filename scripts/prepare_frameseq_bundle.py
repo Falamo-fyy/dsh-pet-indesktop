@@ -11,9 +11,11 @@
 
 1. 先跑 ``scripts/check_frameseq_bundle.py``（只读硬门，判据与运行时采纳闸门同源）；
    退出码 0 ⇒ 素材已完整，**直接跳过转换**（缓存命中的唯一判据）；
-2. 非 0 ⇒ 跑 ``tools/convert_frameseq.py --character <角色> --include random,events``
-   （该 CLI 默认只转热集 11 段，而门要全树 106 段，``--include`` 不可省）；
-3. 转换器非零 ⇒ **原样冒泡**它的退出码，不再往下走（不重试、不掩盖）；
+2. 非 0 ⇒ 对每个目标角色跑
+   ``tools/convert_frameseq.py --character <角色> --include random,events``
+   （该 CLI 默认只转热集 11 段，而门要全树 106 段，``--include`` 不可省；
+   ``--all-characters`` 会逐个转换 ``assets/characters`` 下的全部角色）；
+3. 任一转换器非零 ⇒ **原样冒泡**它的退出码，不再往下走（不重试、不掩盖）；
 4. 转完**再验一次**：仍非 0 即判红（``--force`` 走同一条路）。
 
 **坏缓存不盲跳过**：唯一放行依据是第 1 步验证器的真实退出码。缓存里的陈旧档 /
@@ -29,6 +31,7 @@
 
 用法：
     python scripts/prepare_frameseq_bundle.py                   # 缺则转、转完必验
+    python scripts/prepare_frameseq_bundle.py --all-characters  # 转换素材树下全部角色
     python scripts/prepare_frameseq_bundle.py --force            # 全量重转
     python scripts/prepare_frameseq_bundle.py --print-cache-key  # 只算 CI 缓存 key
 
@@ -186,8 +189,13 @@ def prepare(characters_dir: Path | str = DEFAULT_CHARACTERS_DIR,
             force: bool = False,
             python_bin: str | None = None,
             root: Path | str = REPO_ROOT,
-            runner=run_command) -> int:
-    """验 → （缺才）转 → 再验；返回最后一次真实退出码（0 = 素材完整）。"""
+            runner=run_command,
+            all_characters: bool = False) -> int:
+    """验 → （缺才）转 → 再验；返回最后一次真实退出码（0 = 素材完整）。
+
+    ``all_characters=True`` 时逐个转换素材树下的全部角色（按名字排序），
+    否则只转换 ``character``；任一角色转换失败即原样返回其退出码。
+    """
     python_bin = sys.executable if python_bin is None else python_bin
     characters = Path(characters_dir)
     base = Path(root)
@@ -204,12 +212,22 @@ def prepare(characters_dir: Path | str = DEFAULT_CHARACTERS_DIR,
         print(f"[frameseq-supply] 素材不完整（验证器退出码 {code}），开始转换"
               "（全量冷转约 28 min；缺多少见上面验证器列的清单）...", flush=True)
 
-    convert_code = runner(converter_argv(python_bin, character, include, force=force),
-                          base).returncode
-    if convert_code != 0:
-        print(f"[frameseq-supply] 转换失败（退出码 {convert_code}），不再继续验证",
-              file=sys.stderr, flush=True)
-        return convert_code
+    if all_characters:
+        targets = [path.name for path in gate.iter_character_dirs(characters)]
+        if not targets:
+            print("[frameseq-supply] --all-characters 未找到含 videos 的角色目录",
+                  file=sys.stderr, flush=True)
+            return code if code != 0 else 1
+    else:
+        targets = [character]
+
+    for target in targets:
+        convert_code = runner(converter_argv(python_bin, target, include, force=force),
+                              base).returncode
+        if convert_code != 0:
+            print(f"[frameseq-supply] 角色 {target} 转换失败（退出码 {convert_code}），"
+                  "不再继续验证", file=sys.stderr, flush=True)
+            return convert_code
 
     print("[frameseq-supply] 转换完成，重新验证素材完整性...", flush=True)
     return runner(validator, base).returncode
@@ -222,7 +240,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--characters-dir", default=DEFAULT_CHARACTERS_DIR,
                         help="角色素材根目录（默认 assets/characters，相对当前工作目录）")
     parser.add_argument("--character", default=DEFAULT_CHARACTER,
-                        help="要转换的角色 id（默认 shenshen）")
+                        help="要转换的角色 id（默认 shenshen；配 --all-characters 时忽略）")
+    parser.add_argument("--all-characters", action="store_true",
+                        help="逐个转换 assets/characters 下所有含 videos 的角色")
     parser.add_argument("--include", default=DEFAULT_INCLUDE,
                         help="传给转换器的额外目录（默认 random,events；省略即只转热集 11 段，"
                              "而门要全树 106 段）")
@@ -244,7 +264,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.print_cache_key:
         print(cache_key(characters))
         return 0
-    return prepare(characters, args.character, args.include, force=args.force)
+    return prepare(characters, args.character, args.include, force=args.force,
+                   all_characters=args.all_characters)
 
 
 if __name__ == "__main__":

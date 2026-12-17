@@ -637,6 +637,20 @@ class TestPrepareDelegation:
         assert argv[argv.index("--character") + 1] == "shenshen"
         assert argv[argv.index("--include") + 1] == "random,events"
 
+    def test_all_characters_converts_every_character_before_revalidating(self, tmp_path):
+        # 新增内置角色后，构建门校验整棵素材树；供给入口必须覆盖全部角色，
+        # 否则只转 shenshen 再验仍会红。
+        characters = tmp_path / "characters"
+        (characters / "shenshen" / "videos").mkdir(parents=True)
+        (characters / "sdn" / "videos").mkdir(parents=True)
+        runner = RecordingRunner(1, 0, 0, 0)
+        assert PREPARE.prepare(characters_dir=characters, character="shenshen",
+                               include="", runner=runner, all_characters=True) == 0
+        assert runner.steps == ["check_frameseq_bundle.py", "convert_frameseq.py",
+                                "convert_frameseq.py", "check_frameseq_bundle.py"]
+        converted = [call[call.index("--character") + 1] for call in runner.calls[1:3]]
+        assert converted == ["sdn", "shenshen"]
+
     def test_validator_targets_the_same_material_tree(self, tmp_path):
         characters = tmp_path / "characters"
         runner = RecordingRunner(1, 0, 0)
