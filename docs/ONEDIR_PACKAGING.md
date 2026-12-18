@@ -428,7 +428,7 @@ python scripts/prepare_frameseq_bundle.py --all-characters --include ""
 `random`，`--include ""` 只补核心目录；若在完整素材树上不传 `--include` 则默认
 `random,events`，否则门要的随机/事件 clip 会缺）。`--all-characters` 逐个覆盖
 `assets/characters` 下所有含 `videos` 的角色（当前仓库全树为 `shenshen` 106 段 +
-`sdn` 10 段，共 116 段；全量冷转约 28 min+）。两个变体共用这一次素材准备，不重复转。
+`sdn` 12 段，共 118 段；全量冷转约 28 min+）。两个变体共用这一次素材准备，不重复转。
 
 - **缓存**：`actions/cache` 缓存 `assets/characters/*/frameseq`，key 由
   `python scripts/prepare_frameseq_bundle.py --print-cache-key` 算出 = 源 webm 摘要 +

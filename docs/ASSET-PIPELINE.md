@@ -36,7 +36,7 @@ assets/
             └── random/
 ```
 
-- `assets/characters` 是 WebM 动画源目录，包含内置角色 `shenshen`（106 段）与原创角色 `sdn`（10 段），共 116 个 WebM 动画。
+- `assets/characters` 是 WebM 动画源目录，包含内置角色 `shenshen`（106 段）与原创角色 `sdn`（12 段），共 118 个 WebM 动画。
 - GIF 目录（`assets/characters_gif`）仅在构建 GIF 变体时生成。
 - 没有稳定静态头像时，不强制从 WebM/GIF 截取首帧，以避免启动变慢和打包兼容性问题。
 - `assets/characters/<id>/videos/` 加它的 manifest 视为**一个角色包**：相对路径与大小写都要保持

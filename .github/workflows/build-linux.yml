@@ -114,7 +114,7 @@ jobs:
       # assets/characters，缺了也不报错——不补这一步就会打出缺素材的静默降级包。
       # 缓存 key 由脚本按「源 webm 摘要 + 转换器/供给实现 + 编码档 + 平台/Python/
       # Pillow/imageio-ffmpeg 版本」算出：命中即近零成本，未命中才重转全树素材
-      # （shenshen 106 段 + sdn 10 段；冷缓存约 28 min+）。缓存里是本仓库公开源素材的派生物，不含任何 secret，
+      # （shenshen 106 段 + sdn 12 段；冷缓存约 28 min+）。缓存里是本仓库公开源素材的派生物，不含任何 secret，
       # 且缓存只是构建期缓存、不是发布产物。
       # 发布形态 = 精简内置（2026-10-22 定）：只带 core 闭包五类（idle/move/turn/
       # click/drag；shenshen 11 段 + sdn 7 段），events/random 由素材包按需安装。

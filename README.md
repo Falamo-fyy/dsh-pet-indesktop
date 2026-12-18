@@ -57,7 +57,7 @@
 - **只需要桌宠陪伴**：装无 Chat 版，包体更小、启动更轻。
 - **不想安装、追求便携**：用绿色版 zip，解压到任意目录双击即用。
 
-> 两个版本使用同一套高清 WebM 素材（内置角色 `shenshen` 106 段 + 原创角色 `sdn` 10 段，共 116 段动画），只是入口不同：Chat 版会加载聊天子系统，无 Chat 版完全不携带 AI 对话依赖。
+> 两个版本使用同一套高清 WebM 素材（内置角色 `shenshen` 106 段 + 原创角色 `sdn` 12 段，共 118 段动画），只是入口不同：Chat 版会加载聊天子系统，无 Chat 版完全不携带 AI 对话依赖。
 >
 > **macOS（Apple Silicon）**：产物为 `dsh-pet-standalone-<webm-chat|webm>-macos-arm64.zip`（onedir .app），随 [Releases](https://github.com/MerZlin/dsh-pet-indesktop/releases) 一同发布，从该页面下载即可；首次打开步骤见下文「macOS（Apple Silicon）」。
 >
@@ -615,7 +615,7 @@ assets/characters/<character_id>/manifest.json
 
 ## 动画素材与自定义角色
 
-- 动画源是 `assets/characters/<角色ID>/videos/`（内置角色 `shenshen`，106 段 WebM；原创角色 `sdn`，10 段 WebM；按 `idle` / `turn` / `move` / `click` / `drag` / `random` 分类）；`assets/characters_gif` 只在构建 GIF 变体时生成，不随仓库维护。
+- 动画源是 `assets/characters/<角色ID>/videos/`（内置角色 `shenshen`，106 段 WebM；原创角色 `sdn`，12 段 WebM；按 `idle` / `turn` / `move` / `click` / `drag` / `random` 分类）；`assets/characters_gif` 只在构建 GIF 变体时生成，不随仓库维护。
 - 角色的名称、prompt、主题色与动作映射写在同目录的 `manifest.json`；没有稳定静态头像时不强制从 WebM/GIF 截首帧，避免启动变慢与打包兼容性问题。
 - **只想换角色、不重新打包**：按 [热加载新角色：文件怎么放](#热加载新角色文件怎么放) 把素材放进外部角色目录即可，重新打开右键菜单选中即生效。
 - **想从零做一套自己的动画素材**（AI 生成绿幕源视频 → 抠像 → 归一化 → 640×360 透明 WebM，含 GIF 变体生成与新增角色入库的完整流程）：见 [`docs/ASSET-PIPELINE.md`](docs/ASSET-PIPELINE.md)。
@@ -664,7 +664,7 @@ assets/characters/<character_id>/manifest.json
 
 DeepSeek 余额显示（气泡/小部件思路）参考了 [MeteorNOX/DeepSeek-Balance-Whale-Widget](https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget)，本项目的实现为桌宠内置的轻量版（菜单「DeepSeek 余额」+ 可选自动刷新，通过 DeepSeek 官方 `/user/balance` 接口查询，详见 [DeepSeek API 查询余额文档](https://api-docs.deepseek.com/zh-cn/api/get-user-balance/)）。
 
-当前动画素材已同步参考项目近期更新后的高清 WebM 资源，并包含原创角色 `sdn` 的 10 段动画。项目以 WebM 目录为动画源；`assets/characters` 共包含 116 个 WebM 动画文件（`shenshen` 106 段 + `sdn` 10 段）。GIF 目录仅在构建 GIF 变体时生成。后续新增或替换动画时，请更新 WebM，需要构建 GIF 变体时再生成对应 GIF。原创角色 `sdn` 的素材由 Falamo-fyy 自制，以 MIT 许可随本仓库分发，详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+当前动画素材已同步参考项目近期更新后的高清 WebM 资源，并包含原创角色 `sdn` 的 12 段动画。项目以 WebM 目录为动画源；`assets/characters` 共包含 118 个 WebM 动画文件（`shenshen` 106 段 + `sdn` 12 段）。GIF 目录仅在构建 GIF 变体时生成。后续新增或替换动画时，请更新 WebM，需要构建 GIF 变体时再生成对应 GIF。原创角色 `sdn` 的素材由 Falamo-fyy 自制，以 MIT 许可随本仓库分发，详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
 第三方素材、组件**与随包分发的第三方二进制**（如 `resources/presentmon/` 的帧率采集后端）的授权声明见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
