@@ -457,6 +457,28 @@ class TestBuildWorkflowStructure:
         assert "|" not in step
 
     @pytest.mark.parametrize("name", sorted(BUILDS))
+    def test_prepare_step_covers_all_characters_core_only(self, name):
+        step = _step_block(_text(BUILDS[name]), "Prepare frameseq material")
+        assert "--all-characters" in step
+        assert '--include ""' in step
+
+    @pytest.mark.parametrize("name", sorted(BUILDS))
+    def test_slim_step_strips_random_events_before_cache_key(self, name):
+        text = _text(BUILDS[name])
+        slim = _step_block(text, "Slim bundled assets to core closure")
+        # 发布形态只带 core 闭包；sdn 新增 random 后若只裁 shenshen，--include "" 只补
+        # 核心目录，验证器会判 sdn random 缺帧序列 —— 必须在算缓存 key 之前一并裁掉。
+        for rel in (
+            "assets/characters/shenshen/videos/events",
+            "assets/characters/shenshen/videos/random",
+            "assets/characters/sdn/videos/random",
+        ):
+            assert rel in slim, f"{rel} 必须在 Slim bundled assets 步骤里删除"
+        assert "assets/characters/sdn/frameseq/random" in slim
+        assert (text.index("Slim bundled assets to core closure")
+                < text.index("Compute frameseq cache key"))
+
+    @pytest.mark.parametrize("name", sorted(BUILDS))
     def test_upload_artifact_needs_tag_or_explicit_optin(self, name):
         step = _step_block(_text(BUILDS[name]), "Upload artifact")
         assert "upload-artifact@v4" in step
